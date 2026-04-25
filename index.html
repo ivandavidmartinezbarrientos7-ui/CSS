@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Animación Escalera 3D</title>
+
+  <style>
+    :root {
+      --color1: #00c9ff;
+      --color2: #92fe9d;
+      --color3: #ff758c;
+      --fondo1: #0f2027;
+      --fondo2: #203a43;
+      --fondo3: #2c5364;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, var(--fondo1), var(--fondo2), var(--fondo3));
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 30px 20px;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin: 0;
+    }
+
+    header p {
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+
+    main {
+      padding: 40px 20px;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .contenedor {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 350px;
+      gap: 30px;
+      perspective: 1000px;
+    }
+
+    /* CAJAS */
+    .caja {
+      width: 110px;
+      height: 110px;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      transition: transform 0.5s, box-shadow 0.5s;
+    }
+
+    .caja1 {
+      background: var(--color1);
+      animation: escalera1 4s infinite ease-in-out;
+    }
+
+    .caja2 {
+      background: var(--color2);
+      animation: escalera2 4s infinite ease-in-out;
+    }
+
+    .caja3 {
+      background: var(--color3);
+      animation: escalera3 4s infinite ease-in-out;
+    }
+
+    /* ANIMACIONES */
+    @keyframes escalera1 {
+      0% { transform: translateY(0) rotateX(0); }
+      50% { transform: translateY(-90px) rotateX(45deg) scale(1.1); }
+      100% { transform: translateY(0) rotateX(0); }
+    }
+
+    @keyframes escalera2 {
+      0% { transform: translateY(-40px); }
+      50% { transform: translateY(-130px) rotateX(45deg) scale(1.1); }
+      100% { transform: translateY(-40px); }
+    }
+
+    @keyframes escalera3 {
+      0% { transform: translateY(-80px); }
+      50% { transform: translateY(-170px) rotateX(45deg) scale(1.1); }
+      100% { transform: translateY(-80px); }
+    }
+
+    /* INTERACTIVIDAD */
+    .caja:hover {
+      transform: scale(1.3) rotateY(25deg);
+      box-shadow: 0 0 25px rgba(255,255,255,0.8);
+      animation-play-state: paused;
+      cursor: pointer;
+    }
+
+    /* TARJETA INFO */
+    .info {
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      width: 60%;
+      margin-left: auto;
+      margin-right: auto;
+      backdrop-filter: blur(5px);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 15px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Animación CSS Interactiva</h1>
+  <p>Efecto Escalera 3D con Interacción</p>
+</header>
+
+<main>
+
+  <section class="contenedor">
+    <div class="caja caja1">1</div>
+    <div class="caja caja2">2</div>
+    <div class="caja caja3">3</div>
+  </section>
+
+  <section class="info">
+    <h2>Descripción</h2>
+    <p>
+      Esta animación representa un efecto de escalera en 3D utilizando CSS.
+      Cada elemento se mueve en diferentes alturas para simular profundidad.
+    </p>
+
+    <p>
+      Al pasar el mouse sobre las cajas, la animación se detiene y se aplica
+      un efecto visual para mejorar la interactividad.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Proyecto de Animación CSS | Ivan Martinez</p>
+</footer>
+
+</body>
+</html>
